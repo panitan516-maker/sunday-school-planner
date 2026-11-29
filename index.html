@@ -93,7 +93,7 @@ function load(){
  window.google={visualization:{Query:{setResponse:(response)=>{
    if(response.status==="error"){document.getElementById("dailyContent").innerHTML='<div class="empty">Could not read the spreadsheet. Check that sharing is set to Anyone with the link — Viewer.</div>';return;}
    const rows=response.table?.rows||[];
-   lessons=rows.slice(1).map(r=>({date:dateValue(cell(r,1)),title:cell(r,2),scripture:cell(r,3),ideas:cell(r,4),worksheet:cell(r,5),activity:cell(r,6)})).filter(l=>l.title||l.scripture||l.ideas);
+   lessons=rows.map(r=>({date:dateValue(cell(r,1)),title:cell(r,2),scripture:cell(r,3),ideas:cell(r,4),worksheet:cell(r,5),activity:cell(r,6)})).filter(l=>l.title||l.scripture||l.ideas);
    display();
  }}}};
  const s=document.createElement("script");
